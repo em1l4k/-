@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 # НАСТРОЙКИ
 # ============================================================
 
-OBS_MIN = 30               # Время наблюдения, минут
+OBS_MIN = 1               # Время наблюдения, минут
 CENTER = (59.437, 24.7536)   # Центр Таллина
 
 DRIVE_DIST = 3000             # Радиус дорожного графа, метры
@@ -149,11 +149,11 @@ def graph_from_osm_api(half_side_m=1500):
 
             if response.status_code == 200:
 
-                with open("tallinn.osm", "wb") as file:
+                with open("../tallinn.osm", "wb") as file:
                     file.write(response.content)
 
                 G = ox.graph_from_xml(
-                    "tallinn.osm",
+                    "../tallinn.osm",
                     simplify=True,
                     retain_all=True
                 )
@@ -253,7 +253,7 @@ def get_graph(filename, use_osm_api_fallback=False, **kwargs):
 print("\n========== ДОРОЖНЫЙ ГРАФ ==========\n")
 
 G = get_graph(
-    "tallinn_drive.graphml",
+    "../tallinn_drive.graphml",
     use_osm_api_fallback=True,
     dist=DRIVE_DIST,
     network_type="drive",
@@ -388,11 +388,12 @@ d = ox.nearest_nodes(
 
 try:
 
-    route = nx.shortest_path(
+    route = nx.astar_path(
         G,
         o,
         d,
-        weight="length"
+        weight="length",
+        heuristic=heuristic
     )
 
     length = nx.shortest_path_length(
@@ -442,7 +443,7 @@ except nx.NetworkXNoPath:
 print("\n========== ТРАМВАЙНЫЙ ГРАФ ==========\n")
 
 Gt = get_graph(
-    "tallinn_tram.graphml",
+    "../tallinn_tram.graphml",
     dist=TRAM_DIST,
     network_type="all",
     custom_filter='["railway"="tram"]',

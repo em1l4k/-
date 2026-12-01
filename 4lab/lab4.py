@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 # 1. НАСТРОЙКИ
 # ============================================================
 
-GRAPH_FILE = "tallinn_drive.graphml"
+GRAPH_FILE = "../tallinn_drive.graphml"
 
 # Координаты начальной точки — Балтийский вокзал
 START = (59.4400, 24.7370)
